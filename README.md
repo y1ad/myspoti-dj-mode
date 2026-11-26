@@ -13,5 +13,3 @@ Install: in Myspoti, Extensions > Store (topic `myspoti-extension`), or paste th
 
 Actions it asks: `playback.events`, `storage`, `network` (api.deezer.com), `home.sections`,
 `trackinfo.provide`, `settings.page`.
-
-License: GPL-3.0-only.
