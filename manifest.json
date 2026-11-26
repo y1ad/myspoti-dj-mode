@@ -1,0 +1,42 @@
+{
+  "id": "io.github.y1ad.djmode",
+  "name": "DJ Mode",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "apiVersion": 1,
+  "author": "y1ad",
+  "description": "Suggests the next songs at a matching BPM, ordered by how well they mix with the one playing. Tempos come from Deezer.",
+  "main": "main.js",
+  "category": "discovery",
+  "tags": ["dj", "bpm", "tempo", "mix"],
+  "actions": [
+    { "name": "playback.events", "why": "Sees which song plays to find ones at a similar tempo" },
+    { "name": "storage", "why": "Keeps the tempos it already looked up" },
+    { "name": "network", "hosts": ["api.deezer.com"], "why": "Asks Deezer for each song's BPM" },
+    { "name": "home.sections", "why": "Shows the DJ list on Home" },
+    { "name": "trackinfo.provide", "why": "Shows the DJ list under the song's details" },
+    { "name": "settings.page", "why": "BPM range and half-time options" }
+  ],
+  "settings": [
+    { "key": "range", "type": "choice", "label": "BPM range", "description": "How far a song's tempo may be from the one playing.", "options": ["Tight (±4%)", "Normal (±8%)", "Wide (±12%)"], "default": "Normal (±8%)" },
+    { "key": "half", "type": "toggle", "label": "Half and double time", "description": "Count 70 BPM as a match for 140 BPM.", "default": true }
+  ],
+  "translations": {
+    "es": {
+      "name": "Modo DJ",
+      "description": "Sugiere las siguientes canciones con BPM compatible, ordenadas por lo bien que mezclan con la que suena. Los tempos vienen de Deezer.",
+      "actions": {
+        "playback.events": "Ve qué canción suena para buscar otras de tempo parecido",
+        "storage": "Guarda los tempos que ya consultó",
+        "network": "Le pide a Deezer el BPM de cada canción",
+        "home.sections": "Muestra la lista DJ en Inicio",
+        "trackinfo.provide": "Muestra la lista DJ bajo los detalles de la canción",
+        "settings.page": "Rango de BPM y opciones de medio tiempo"
+      },
+      "settings": {
+        "range": { "label": "Rango de BPM", "description": "Cuánto puede alejarse el tempo de la canción que suena.", "options": ["Estricto (±4%)", "Normal (±8%)", "Amplio (±12%)"] },
+        "half": { "label": "Medio y doble tiempo", "description": "Cuenta 70 BPM como compatible con 140 BPM." }
+      }
+    }
+  }
+}
